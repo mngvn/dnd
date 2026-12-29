@@ -10,7 +10,7 @@ function watch(page: Page): string[] {
 
 async function fits(page: Page): Promise<void> {
   const overflow = await page.evaluate(
-    () => document.documentElement.scrollWidth - window.innerWidth,
+    () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
   );
   expect(overflow).toBeLessThanOrEqual(0);
 }
