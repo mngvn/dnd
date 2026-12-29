@@ -36,8 +36,10 @@ export async function supabase() {
 }
 
 async function identity(): Promise<{ id: string; guest: boolean; name?: string } | null> {
+  // Read first: it tells Next.js to render on request, never at build time without settings.
+  const jar = await cookies();
   if (env().mode === 'local') {
-    const cookie = (await cookies()).get(LOCAL_COOKIE)?.value;
+    const cookie = jar.get(LOCAL_COOKIE)?.value;
     const id = cookie ? unsign(cookie) : null;
     return id ? { id, guest: true } : null;
   }
